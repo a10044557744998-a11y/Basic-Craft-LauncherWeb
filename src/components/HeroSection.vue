@@ -1,9 +1,23 @@
 <script setup lang="ts">
+import { computed, onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import logoUrl from '../assets/bcl-icon.png';
+import {
+  brandIconPaths,
+  detectPlatform,
+  platformNames,
+  resolveDownloadTarget,
+  type DetectedPlatform,
+} from '../data/downloads';
 
-// 直接写死为你提供的 GitHub 发布页链接
-const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launcher/releases';
+// 首屏下载按钮读取访客系统：预渲染与首次渲染都按“未识别”走，挂载后再切成真实系统，避免水合不一致。
+const detected = ref<DetectedPlatform>('unknown');
+const downloadTarget = computed(() => resolveDownloadTarget(detected.value));
+const platformName = computed(() => platformNames[detected.value]);
+
+onMounted(() => {
+  detected.value = detectPlatform();
+});
 </script>
 
 <template>
@@ -27,18 +41,31 @@ const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launche
       </p>
       
       <div class="hero-actions">
-        <!-- 这里的 href 绑定了新的 downloadUrl -->
-        <a class="button primary" :href="downloadUrl" target="_blank" rel="noreferrer">
-          <!-- 只保留 Windows 图标 -->
+        <!-- 按访客系统自动切换：Windows 可下载，Linux/macOS/Android 显示“敬请期待”，识别不出就去发布页 -->
+        <a
+          v-if="downloadTarget.status === 'available'"
+          class="button primary"
+          :href="downloadTarget.href"
+          target="_blank"
+          rel="noreferrer">
           <svg
+            v-if="downloadTarget.icon"
             class="button-icon"
             viewBox="0 0 24 24"
             aria-hidden="true">
-            <path
-              d="M3 5.2 10.5 4v7.2H3V5.2Zm8.5-1.4L21 2.5v8.7h-9.5V3.8ZM3 12.3h7.5v7.2L3 18.4v-6.1Zm8.5 0H21V21l-9.5-1.3v-7.4Z" />
+            <path :d="brandIconPaths[downloadTarget.icon]" />
           </svg>
-          下载 Basic Craft Launcher
+          <svg v-else class="button-icon-line" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v11.5m0 0 4.2-4.2M12 14.5l-4.2-4.2M5 20.5h14" />
+          </svg>
+          {{ downloadTarget.label }}
         </a>
+        <button v-else class="button primary is-pending" type="button" disabled>
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path :d="brandIconPaths[downloadTarget.icon]" />
+          </svg>
+          {{ downloadTarget.label }}
+        </button>
         <RouterLink class="button secondary" :to="{ path: '/', hash: '#download' }">
           更多下载
           <svg
@@ -72,8 +99,7 @@ const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launche
       </div>
       <div class="hero-meta">
         <span><i class="status-dot"></i> 持续更新</span>
-        <!-- 砍掉多余系统，只留 Windows -->
-        <span>Windows</span>
+        <span>{{ platformName }}</span>
       </div>
     </div>
 
@@ -294,6 +320,16 @@ h1 em {
   fill: currentColor;
   stroke: none;
 }
+/* 未识别系统时的通用下载箭头（描边版，不能用 .button-icon 的 fill 规则） */
+.button-icon-line {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .button svg {
   width: 19px;
   height: 19px;
@@ -306,6 +342,18 @@ h1 em {
 .button.primary:hover {
   background: #1f62df;
   box-shadow: 0 12px 32px rgba(42, 112, 245, 0.34);
+}
+/* 未发布的平台：灰底不可点，与“更多下载”里的敬请期待保持一致 */
+.button.primary.is-pending {
+  border: none;
+  background: #eef2f8;
+  color: #8b93a3;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.button.primary.is-pending:hover {
+  background: #eef2f8;
+  box-shadow: none;
 }
 .button.secondary {
   border: 1px solid #dfe3eb;
