@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { platforms } from '../data/downloads';
 
-
 const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launcher/releases';
 </script>
 
@@ -11,9 +10,9 @@ const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launche
       <div id="download" class="download-heading">
         <span class="section-kicker">现在开始</span>
         <h2>选择你的平台</h2>
-        <p>点击下方按钮前往 GitHub 获取最新版本</p>
+        <p>Windows 版现已可以下载，其他平台还在开发中</p>
       </div>
-      
+
       <div class="platform-grid">
         <article v-for="platform in platforms" :key="platform.id" class="platform-card">
           <div class="platform-head">
@@ -22,13 +21,65 @@ const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launche
                 <path
                   d="M3 5.2 10.5 4v7.2H3V5.2Zm8.5-1.4L21 2.5v8.7h-9.5V3.8ZM3 12.3h7.5v7.2L3 18.4v-6.1Zm8.5 0H21V21l-9.5-1.3v-7.4Z" />
               </svg>
+
+              <svg
+                v-else-if="platform.icon === 'linux'"
+                class="line-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2.6" y="4.6" width="18.8" height="14.8" rx="2.4" />
+                <path d="M6.6 9.4l2.6 2.4-2.6 2.4" />
+                <path d="M11.6 14.6h5.2" />
+              </svg>
+
+              <svg
+                v-else-if="platform.icon === 'macos'"
+                class="line-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M12 7.6c-1-1-2.6-1.6-4-1.2C5.4 7.2 4 9.6 4.8 12.8c.6 2.6 2.4 4.6 4.2 4.6.9 0 1.5-.4 3-.4s2.1.4 3 .4c1.8 0 3.6-2 4.2-4.6.8-3.2-.6-5.6-3.2-6.4-1.4-.4-3 .2-4 1.2Z" />
+                <path d="M12 7.6V5.6" />
+                <path d="M12.6 5.8c.6-1.4 2-2.1 3.3-1.8-.3 1.4-1.6 2.3-3.3 1.8Z" />
+              </svg>
+
+              <svg
+                v-else-if="platform.icon === 'android'"
+                class="line-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M8.2 5.1 9.3 7.1M15.8 5.1l-1.1 2" />
+                <rect x="7.2" y="7.1" width="9.6" height="5.8" rx="2.4" />
+                <circle cx="10.4" cy="10" r="0.6" fill="currentColor" stroke="none" />
+                <circle cx="13.6" cy="10" r="0.6" fill="currentColor" stroke="none" />
+                <rect x="6.4" y="14.3" width="11.2" height="6.1" rx="1.8" />
+                <path d="M4.2 15.3v3.6M19.8 15.3v3.6" />
+              </svg>
             </div>
             <div>
               <h3>{{ platform.name }}</h3>
               <p>{{ platform.detail }}</p>
             </div>
           </div>
-          <a class="platform-primary" :href="downloadUrl" target="_blank" rel="noreferrer">
+
+          <a
+            v-if="platform.status === 'available'"
+            class="platform-primary"
+            :href="downloadUrl"
+            target="_blank"
+            rel="noreferrer">
             {{ platform.primary.label }}
             <span>
               <svg
@@ -42,11 +93,13 @@ const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launche
               </svg>
             </span>
           </a>
+
+          <button v-else class="platform-primary is-pending" type="button" disabled>
+            {{ platform.primary.label }}
+          </button>
         </article>
       </div>
     </div>
-    
-    
   </section>
 </template>
 
@@ -81,12 +134,12 @@ const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launche
   line-height: 1.8;
 }
 
-/* 卡片居中单列 */
+/* 四张平台卡片：桌面两列，窄屏单列 */
 .platform-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  max-width: 480px; 
-  margin: 0 auto; 
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  max-width: 960px;
+  margin: 0 auto;
   gap: 18px;
 }
 
@@ -121,6 +174,12 @@ const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launche
   fill: currentColor;
   stroke: none;
 }
+/* 线描图标：只描边不填充 */
+.platform-icon svg.line-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
 .platform-head h3 {
   margin: 0 0 4px;
   font-size: 20px;
@@ -131,6 +190,7 @@ const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launche
   font-size: 11px;
 }
 .platform-primary {
+  width: 100%;
   height: 46px;
   margin-top: 23px;
   padding: 0 16px;
@@ -138,6 +198,7 @@ const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launche
   align-items: center;
   justify-content: space-between;
   border-radius: 14px;
+  border: none;
   background: var(--blue);
   color: white;
   font-size: 13px;
@@ -149,6 +210,16 @@ const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launche
 }
 .platform-primary span {
   font-size: 18px;
+}
+/* 未发布平台：灰底、不可点 */
+.platform-primary.is-pending {
+  justify-content: center;
+  background: #eef2f8;
+  color: #8b93a3;
+  cursor: not-allowed;
+}
+.platform-primary.is-pending:hover {
+  background: #eef2f8;
 }
 
 .download-note {
@@ -174,6 +245,10 @@ const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launche
   .section {
     padding-top: 40px;
     padding-bottom: 40px;
+  }
+  .platform-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
   }
   .download-note {
     width: calc(100% - 32px);
