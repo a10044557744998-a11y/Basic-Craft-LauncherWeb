@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import logoUrl from '../assets/Basic Craft Launcher-logo.svg';
+import logoUrl from '../assets/bcl-icon.png';
 import { RouterLink } from 'vue-router';
 </script>
 

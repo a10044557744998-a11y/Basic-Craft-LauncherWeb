@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from "vue";
 import { RouterLink } from "vue-router";
-import logoUrl from "../assets/Basic Craft Launcher-logo.svg";
+import logoUrl from "../assets/bcl-icon.png";
 
 const menuOpen = ref(false);
 

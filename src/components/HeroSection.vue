@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router';
-import logoUrl from '../assets/Basic Craft Launcher-logo.svg';
+import logoUrl from '../assets/bcl-icon.png';
 
 // 直接写死为你提供的 GitHub 发布页链接
 const downloadUrl = 'https://github.com/a10044557744998-a11y/Basic-Craft-Launcher/releases';
