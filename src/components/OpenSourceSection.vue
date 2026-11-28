@@ -57,7 +57,7 @@ const openQQ = () => {
           </svg>
           <span>官方 QQ 群</span>
         </div>
-        <div class="qq-card-number">475032328</div>
+        <div class="qq-card-number">1124847329</div>
         <div class="qq-card-footer">
           <span>扫码或搜索群号加入</span>
           <img :src="logoUrl" alt="" width="20" height="20" />
