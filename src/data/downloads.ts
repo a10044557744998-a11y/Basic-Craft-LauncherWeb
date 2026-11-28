@@ -1,7 +1,7 @@
 const bases = {
-  release: 'https://github.com/tiouoo/Basic Craft Launcher/releases/latest/download',
-  nightly: 'https://github.com/tiouoo/Basic Craft Launcher/releases/download/publish-nightly',
-  commit: 'https://github.com/tiouoo/Basic Craft Launcher/releases/download/publish-commit',
+  release: 'https://github.com/a10044557744998-a11y/Basic-Craft-Launcher/releases/latest/download',
+  nightly: 'https://github.com/a10044557744998-a11y/Basic-Craft-Launcher/releases/download/publish-nightly',
+  commit: 'https://github.com/a10044557744998-a11y/Basic-Craft-Launcher/releases/download/publish-commit',
 };
 
 const cnbBases = {

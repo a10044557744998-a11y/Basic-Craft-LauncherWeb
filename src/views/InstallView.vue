@@ -116,7 +116,7 @@
             <p>
               如果安装过程中遇到任何问题，请访问
               <a
-                href="https://github.com/tiouoo/Basic Craft Launcher/issues"
+                href="https://github.com/a10044557744998-a11y/Basic-Craft-Launcher/issues"
                 target="_blank"
                 rel="noopener noreferrer"
                 >GitHub Issues</a
@@ -248,7 +248,7 @@
             <p>
               如果安装过程中遇到任何问题，请访问
               <a
-                href="https://github.com/tiouoo/Basic Craft Launcher/issues"
+                href="https://github.com/a10044557744998-a11y/Basic-Craft-Launcher/issues"
                 target="_blank"
                 rel="noopener noreferrer"
                 >GitHub Issues</a

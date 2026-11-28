@@ -69,7 +69,7 @@ const openQQ = () => {
       <div class="repo-card">
         <div class="repo-title">
           <img :src="logoUrl" alt="" width="36" height="36" /><span
-            ><small>github.com/tiouoo</small><b>Basic Craft Launcher</b></span
+            ><small>github.com/a10044557744998-a11y</small><b>Basic Craft Launcher</b></span
           >
         </div>
         <div class="code-lines"><i></i><i></i><i></i><i></i><i></i></div>

@@ -180,7 +180,7 @@ function invoke() {
           应用包已内置声明，Linux 桌面集成安装时会自动注册。文件夹、自定义实例
           ID 等更多参数与命令行用法，参见
           <a
-            href="https://github.com/tiouoo/Basic Craft Launcher/blob/main/docs/command-line.md"
+            href="https://github.com/a10044557744998-a11y/Basic-Craft-Launcher/blob/main/README.md"
             target="_blank"
             rel="noreferrer"
             >命令行与 Basic Craft Launcher:// 协议文档</a

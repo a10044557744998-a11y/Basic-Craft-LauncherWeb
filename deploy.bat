@@ -63,6 +63,6 @@ if errorlevel 1 (
 echo.
 echo ============================================
 echo   Deploy complete!
-echo   Live: https://Basic Craft Launcher.tiouo.cc
+echo   Live: https://bcl.qingserver.top
 echo ============================================
 pause
